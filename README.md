@@ -61,9 +61,10 @@ While I build, I take notes on every change, where it lives, why I made it, and 
 | [SpyTech Part 1: Authentication and Accounting](okta-spytech-part1-authentication/) | Okta | MFA for all users, password and lockout rules, session limits, proof from the System Log | ✅ Done |
 | SpyTech Part 2: Authorization | Okta | Apps assigned by department, least privilege, handling an access request that asks for too much | 🔜 Next |
 | SpyTech Part 3: Lifecycle and Audit | Okta | Onboarding, moving, and offboarding employees, and answering an audit question from the logs | 🔜 Planned |
+| [Windows 11 Account Lockout](windows-account-lockout/) | Windows 11 | Lockout policy in secpol.msc, locking out a test user on purpose, unlocking as admin | ✅ Done |
 
 ---
 
 ## Skills across these labs
 
-IAM design, AAA framework, Okta, Keycloak, MFA policy, SSO with OIDC, role-based access control, least privilege, session management, logging and audit evidence, and explaining security in plain language.
+IAM design, AAA framework, Okta, Keycloak, Windows local security policy, MFA policy, SSO with OIDC, role-based access control, least privilege, session management, logging and audit evidence, and explaining security in plain language.
