@@ -71,6 +71,29 @@ Then I ran `runas` again with the correct password, and a command prompt opened 
 - **Windows and Okta handle unlocking differently.** In Okta I left auto-unlock off, so an admin has to look into every lockout. This Windows policy unlocks after 30 minutes. Auto-unlock means fewer help desk tickets, but repeated guessing can slip by without anyone noticing.
 - **Every lockout leaves a record.** Windows logs it as event **4740**. I'll go find these lockouts in Event Viewer in a later lab.
 
+## Locked out vs disabled, and what this looks like in Entra ID
+
+While unchecking the locked out box, I noticed **Account is disabled** right above it. The two look similar, but they're for different things:
+
+- **Locked out** happens automatically when someone guesses wrong too many times. It's temporary, and the user still works here.
+- **Disabled** is something an admin does on purpose, like when someone leaves the company. The account stays disabled until an admin turns it back on. Disabling instead of deleting also keeps the account's records around for audits.
+
+On a single Windows machine, disabling the local account is pretty much the whole job. Then I thought about what happens if this machine were joined to a company's Microsoft Entra ID. Offboarding someone there would look like this:
+
+1. **Block sign-in** on the user in Entra ID. This is Entra's version of disabling, and it stops any new sign-ins.
+2. **Revoke all sessions.** Blocking sign-in doesn't kick out someone who's already logged in. Apps and devices they signed into earlier can keep working on tokens they already have. Revoking sessions kills those tokens so every app has to check again, and that check fails because the account is blocked. Tokens that were already handed out can still work for a short time, usually up to about an hour.
+3. **Disable it in on-prem Active Directory too, if the company syncs from there.** Otherwise the next sync can turn the account back on.
+
+My first thought was that once the account is disabled, changing the password doesn't really do anything. That's mostly true, since a disabled account can't sign in with any password. But resetting it is still a cheap extra step:
+
+- If someone re-enables the account by mistake, the old password won't work.
+- A laptop can have the old password cached and may still let someone log in to it offline.
+- If the account was **compromised** rather than offboarded, it's getting turned back on later, so a new password is required before that happens.
+
+So for a normal offboarding, block and revoke do the real work and the password reset is a backup. For a compromised account, the password reset matters a lot more.
+
+Entra ID also handles lockout differently. Instead of a lockout policy I set myself, it uses **Smart Lockout**, which tries to tell real users apart from attackers so an attacker can't easily lock a real person out. That's the same tradeoff I picked 3 attempts to demonstrate here.
+
 ## What I'd tighten for a real company
 
 - **Password rules.** `net accounts` shows a minimum length of 0 and no password history. Those are the Windows defaults and they're weak. I'll set a real password policy in my Group Policy lab.
@@ -78,4 +101,4 @@ Then I ran `runas` again with the correct password, and a command prompt opened 
 
 ## Skills used
 
-Windows Local Security Policy, account lockout policy, `net accounts`, `runas`, Local Users and Groups, unlocking accounts, and explaining a security tradeoff in plain language.
+Windows Local Security Policy, account lockout policy, `net accounts`, `runas`, Local Users and Groups, unlocking accounts, offboarding in Entra ID (block sign-in and revoke sessions), and explaining a security tradeoff in plain language.
