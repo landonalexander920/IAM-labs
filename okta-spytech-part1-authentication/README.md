@@ -2,7 +2,7 @@
 
 SpyTech is a fake company I made up for this lab. It has 5 departments and 5 new hires. My job was to set up how they sign in and make sure there's a record of every sign-in.
 
-I split this project using the AAA framework. Part 1 covers authentication (proving who you are) and accounting (keeping a record of what happened). Part 2 will cover authorization (what you're allowed to get into).
+I split this project using the AAA framework. Part 1 covers authentication (proving who you are) and accounting (keeping a record of what happened). [Part 2](../okta-spytech-part2-authorization/) covers authorization (what you're allowed to get into).
 
 Everything here lives in my personal Okta lab. None of these users or emails are real.
 
@@ -144,10 +144,9 @@ These settings work for a lab, but I'd tighten them for a real company:
 
 ---
 
-## What's next
+## Part 2: Authorization (done)
 
-- **Part 2: Authorization.** Connect apps and assign them by department so people only get into what their job needs. Also handling an access request that asks for way more than someone needs.
-- **Part 3: Lifecycle and audit.** Move an employee to a new department, offboard someone who got fired, and answer an audit question using only the logs.
+[SpyTech Part 2: Authorization in Okta](../okta-spytech-part2-authorization/). I gave Salesforce to only the people who need it through a group, caught the app being assigned to whole departments, and put an MFA policy on the app.
 
 ---
 

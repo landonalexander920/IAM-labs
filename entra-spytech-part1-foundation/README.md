@@ -98,7 +98,7 @@ Same person, same button, different results. That's least privilege working the 
 
 ### Something I noticed
 
-While I was signed in as Chris, **Create new user** was greyed out, but **Invite external user** was still clickable. Entra's default settings let regular members invite guests into the tenant. A guest invite is a way for an outsider to get in, so that setting is next on my list to lock down.
+While I was signed in as Chris, **Create new user** was greyed out, but **Invite external user** was still clickable. Entra's default settings let regular members invite guests into the tenant. A guest invite is a way for an outsider to get in, so I locked that setting down in [Part 2](../entra-spytech-part2-lifecycle/).
 
 ---
 
@@ -109,9 +109,9 @@ While I was signed in as Chris, **Create new user** was greyed out, but **Invite
 - Error messages are the answer key. Both upload failures told me exactly what to fix.
 - Always test the "no." A role isn't least privilege until you've watched it get denied.
 
-## Up next: Part 2, Lifecycle
+## Part 2: Lifecycle (done)
 
-Joiner, mover, leaver: moving an employee between departments, then offboarding someone by disabling the account, revoking sessions, and removing access. Plus locking down guest invites.
+[SpyTech Part 2: Identity Lifecycle](../entra-spytech-part2-lifecycle/). I moved an employee between departments, offboarded someone by disabling the account, revoking sessions, and removing access, and locked down guest invites.
 
 ---
 
