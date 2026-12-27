@@ -62,6 +62,7 @@ While I build, I take notes on every change, where it lives, why I made it, and 
 | [SpyTech Part 2: Identity Lifecycle](entra-spytech-part2-lifecycle/) | Microsoft Entra ID | Mover and leaver (disable, revoke sessions, remove groups), locked guest invites down to admins and proved it blocks the help desk | ✅ Done |
 | SpyTech Part 3: App Access | Microsoft Entra ID | Enterprise app access controlled by a security group, proving members get it and non-members don't | 🔜 Next |
 | [SpyTech Part 1: Authentication and Accounting](okta-spytech-part1-authentication/) | Okta | MFA for all users, password and lockout rules, session limits, proof from the System Log | ✅ Done |
+| [SpyTech Part 2: Authorization](okta-spytech-part2-authorization/) | Okta | Group-based app access, caught an app assigned to whole departments, MFA policy on the app, tested with a user | ✅ Done |
 | [Windows 11 Account Lockout](windows-account-lockout/) | Windows 11 | Lockout policy in secpol.msc, locking out a test user on purpose, unlocking as admin | ✅ Done |
 
 ## More identity labs
