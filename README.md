@@ -1,6 +1,6 @@
 # IAM Labs
 
-I'm Landon Alexander, a Cybersecurity and Information Assurance student at Frostburg State University. This is where I document my Identity and Access Management labs.
+I'm Landon Alexander, a Cybersecurity and Information Assurance student at Frostburg State University. This is where I document my Identity and Access Management labs in Microsoft Entra ID, Okta, and Windows.
 
 Every lab here is built like a real IAM project. I make up a company, work through tickets, plan the build before I touch any settings, and then prove the security actually works. In every write-up I explain what I did and why I did it, in a way that makes sense whether you work in security or not.
 
@@ -58,13 +58,22 @@ While I build, I take notes on every change, where it lives, why I made it, and 
 
 | Lab | Tool | What it covers | Status |
 |---|---|---|---|
+| [SpyTech Part 1: Identity Foundation](entra-spytech-part1-foundation/) | Microsoft Entra ID | Department security groups, manual and bulk user onboarding, least privilege admin roles, tested allowed vs denied as the help desk user | ✅ Done |
+| [SpyTech Part 2: Identity Lifecycle](entra-spytech-part2-lifecycle/) | Microsoft Entra ID | Mover and leaver (disable, revoke sessions, remove groups), locked guest invites down to admins and proved it blocks the help desk | ✅ Done |
+| SpyTech Part 3: App Access | Microsoft Entra ID | Enterprise app access controlled by a security group, proving members get it and non-members don't | 🔜 Next |
 | [SpyTech Part 1: Authentication and Accounting](okta-spytech-part1-authentication/) | Okta | MFA for all users, password and lockout rules, session limits, proof from the System Log | ✅ Done |
-| SpyTech Part 2: Authorization | Okta | Apps assigned by department, least privilege, handling an access request that asks for too much | 🔜 Next |
-| SpyTech Part 3: Lifecycle and Audit | Okta | Onboarding, moving, and offboarding employees, and answering an audit question from the logs | 🔜 Planned |
 | [Windows 11 Account Lockout](windows-account-lockout/) | Windows 11 | Lockout policy in secpol.msc, locking out a test user on purpose, unlocking as admin | ✅ Done |
+
+## More identity labs
+
+| Lab | Tool | What it covers |
+|---|---|---|
+| [Active Directory Identity and Access Control](https://github.com/landonalexander920/ad-identity-access-control-lab) | Windows Server, AD DS, Group Policy | A pharmacy domain locked down by role: tiered password and lockout rules, least privilege local admin, restricted RDP, and an audit of my own controls |
+| [Linux RBAC](https://github.com/landonalexander920/linux-iam-rbac-lab) | Ubuntu | Users, groups, and permissions so each role only reaches what it needs |
+| [AWS Cloud Security](https://github.com/landonalexander920/aws-cloud-security-labs) | AWS EC2 | Security groups, SSH key pairs, and only opening the ports a server needs |
 
 ---
 
 ## Skills across these labs
 
-IAM design, AAA framework, Okta, Keycloak, Windows local security policy, MFA policy, SSO with OIDC, role-based access control, least privilege, session management, logging and audit evidence, and explaining security in plain language.
+IAM design, AAA framework, Microsoft Entra ID, Okta, Keycloak, Active Directory, joiner, mover, leaver lifecycle, bulk user provisioning, least privilege admin roles, guest access hardening, Windows local security policy, MFA policy, SSO with OIDC, role-based access control, least privilege, session management, logging and audit evidence, and explaining security in plain language.
