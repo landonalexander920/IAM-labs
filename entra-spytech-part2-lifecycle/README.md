@@ -41,12 +41,11 @@ The Invite button never went grey. It let him fill out the whole thing and then 
 
 ---
 
-## What I took away
+## Summary
 
-- **Mover:** add the new access, take away the old.
-- **Leaver:** disable, revoke sessions, remove access.
-- **Defaults aren't always secure.**
-- **Test the "no."** A setting isn't done until I see it block someone.
+- **Mover:** I moved Maya from Finance to HR, removed her from the Finance group, and updated her job title and department.
+- **Leaver:** I disabled Leo, revoked his sessions, and removed him from his groups.
+- **Guest invites:** anyone in SpyTech could invite guests by default, so I changed it to only admins. Then I tested it as Chris and it blocked him.
 
 **Up next, Part 3:** using a security group to control who gets access to an app.
 
