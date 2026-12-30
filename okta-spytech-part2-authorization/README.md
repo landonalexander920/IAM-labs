@@ -10,7 +10,7 @@ I first assigned Tyler and Kevin straight to the Salesforce app by name. Then I 
 
 ![Tyler and Kevin showing Group](screenshots/02-users-access-comes-from-group.png)
 
-**Why a group:** you manage access in one place. If someone leaves, you just take them out of the group and the app goes with them.
+**Why a group:** you manage access in one place. If someone leaves, you just take them out of the group and the app goes with them. For a leaver, I'd also end their session in the app, since removing the group doesn't kick out someone who's already logged in.
 
 ---
 
